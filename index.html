@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandhitha S | Full Stack Web Developer Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #090d16;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Navigation (Classic Clean Bar in Dark Theme) */
+    nav {
+      background: #111827;
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #cbd5e1;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* Full-Width Hero Banner (1st Model + 2nd Cyan-Emerald Gradient) */
+    .hero {
+      background: linear-gradient(135deg, #0284c7, #0d9488, #10b981);
+      color: #ffffff;
+      text-align: center;
+      padding: 5.5rem 10%;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.96;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #090d16;
+      color: #38bdf8;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #38bdf8;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: #111827;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 10%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: #f8fafc;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #10b981;
+      padding-left: 0.85rem;
+    }
+
+    /* About Box */
+    .about-box {
+      background: #111827;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .about-box p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    /* Skills Grid (Classic Tag Style with Cyan/Emerald Accents) */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-tag {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.55rem 1.1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .skill-tag.main {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(16, 185, 129, 0.25));
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+
+    /* Cards Grid (1st Model Clean Card Layout + 2nd Colors) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #111827;
+      padding: 1.6rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 4px solid #38bdf8;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-top-color: #10b981;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .card .issuer {
+      font-size: 0.88rem;
+      color: #10b981;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: #94a3b8;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: #111827;
+      padding: 2.2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .contact-links {
+      margin-top: 1.3rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      color: #090d16;
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .contact-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.6rem;
+      background: #060910;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 650px) {
+      .hero h1 { font-size: 2.1rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Nandhitha S</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Hi, I'm Nandhitha S</h1>
+    <p>3rd-Year B.Tech IT Student | Aspiring Full Stack Web Developer | Skilled in Frontend Engineering, Software Testing, Cloud & AI Workflows.</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-box">
+      <p>
+        I am a pre-final year Bachelor of Technology (B.Tech) student in Information Technology at Gnanamani College of Technology (2024–2028). As an aspiring <strong>Full Stack Web Developer</strong>, I am focused on building end-to-end, responsive web solutions by combining clean frontend engineering with solid database design, quality assurance practices, and AI-driven tools to deliver reliable digital experiences.
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience">
+    <h2>Experience & Education</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Web Development Intern</h3>
+        <div class="issuer">Nextskill Technologies Pvt Ltd • Jun 2026 – Jul 2026</div>
+        <p>Completed an on-site internship in Coimbatore focused on frontend web development fundamentals, HTML5, CSS3, responsive layout design, and UI structuring.</p>
+      </div>
+      <div class="card">
+        <h3>B.Tech – Information Technology</h3>
+        <div class="issuer">Gnanamani College of Technology • 2024 – 2028</div>
+        <p>Pursuing undergraduate degree in Information Technology with hands-on focus on Full Stack Development, DBMS, Software Testing, and Cloud Computing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Technical Skills (67+ Verified Skills)</h2>
+    <div class="skills-grid">
+      <span class="skill-tag main">Full Stack Web Development</span>
+      <span class="skill-tag main">HTML5</span>
+      <span class="skill-tag main">CSS3</span>
+      <span class="skill-tag main">JavaScript</span>
+      <span class="skill-tag main">Responsive Web Design</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">C++</span>
+      <span class="skill-tag">SQL & DBMS</span>
+      <span class="skill-tag">MongoDB</span>
+      <span class="skill-tag">Databricks SQL</span>
+      <span class="skill-tag">Data Management & Analytics</span>
+      <span class="skill-tag">Software Testing (SDLC / STLC)</span>
+      <span class="skill-tag">Test Planning & UI/UX Validation</span>
+      <span class="skill-tag">Agile & Scrum</span>
+      <span class="skill-tag">AI Agents & Prompt Engineering</span>
+      <span class="skill-tag">AWS & Cloud Computing</span>
+      <span class="skill-tag">Git & GitHub</span>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications">
+    <h2>Certifications (11 Verified)</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Web Development Fundamentals</h3>
+        <div class="issuer">IBM SkillsBuild • Dec 2026</div>
+        <p>Covered HTML5 page structure, CSS3 styling, client-side JavaScript, and responsive frontend architecture.</p>
+      </div>
+      <div class="card">
+        <h3>Software Development with Amazon Q Developer</h3>
+        <div class="issuer">Amazon Web Services (AWS) • Dec 2026</div>
+        <p>Learned AI-assisted code generation, debugging, and modern cloud software development workflows.</p>
+      </div>
+      <div class="card">
+        <h3>Agents and Workflows</h3>
+        <div class="issuer">OpenAI Academy • Dec 2026</div>
+        <p>Focused on AI agent task scoping, context gathering, output verification, and workflow automation.</p>
+      </div>
+      <div class="card">
+        <h3>Databricks Fundamentals</h3>
+        <div class="issuer">Databricks Academy • Dec 2026</div>
+        <p>Covered Lakehouse Architecture, Delta Lake, Databricks SQL, Data Management, and MLflow.</p>
+      </div>
+      <div class="card">
+        <h3>Tester Foundation Level 4.0: Test Planning</h3>
+        <div class="issuer">Infosys Springboard • Dec 2026</div>
+        <p>Mastered software test planning, test strategy definition, scope planning, and quality assurance.</p>
+      </div>
+      <div class="card">
+        <h3>Generative AI in Action</h3>
+        <div class="issuer">IBM SkillsBuild • Dec 2026</div>
+        <p>Gained hands-on skills in structured prompting, AI ethics, and evaluating generative AI outputs.</p>
+      </div>
+      <div class="card">
+        <h3>Introduction to Generative AI</h3>
+        <div class="issuer">Google • Dec 2026</div>
+        <p>Built core conceptual understanding of Generative AI models, LLMs, and real-world applications.</p>
+      </div>
+      <div class="card">
+        <h3>Data Science & Analytics</h3>
+        <div class="issuer">HP LIFE • Dec 2026</div>
+        <p>Explored core data science practices, analytics methodologies, and data-driven decision making.</p>
+      </div>
+      <div class="card">
+        <h3>Agile Project Management</h3>
+        <div class="issuer">HP LIFE • Dec 2026</div>
+        <p>Learned Agile frameworks, Scrum, Minimum Viable Product (MVP), and iterative development.</p>
+      </div>
+      <div class="card">
+        <h3>AI-Powered Performance Ads</h3>
+        <div class="issuer">Google Skillshop • Dec 2026</div>
+        <p>Validated expertise in leveraging AI-powered solutions to optimize and measure digital campaigns.</p>
+      </div>
+      <div class="card">
+        <h3>Gemini for Google Workspace</h3>
+        <div class="issuer">Simplilearn SkillUp • Dec 2026</div>
+        <p>Applied generative AI productivity workflows across modern workspace collaboration tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Personal Full Stack Developer Portfolio</h3>
+        <div class="issuer">HTML5 • CSS3 • Responsive UI Design</div>
+        <p>Designed and developed a modern, responsive portfolio website showcasing Full Stack Web Development skills, internship experience, and 11+ industry certifications.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Real-Time Monitoring & Inspection App</h3>
+        <div class="issuer">Mobile App • Edge-AI • Smart India Hackathon</div>
+        <p>Offline-first inspection application engineered for real-time monitoring of constructions, bridges, tunnels, and power grids.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-box">
+      <p>Looking for Full Stack Web Development opportunities, internships, or project collaborations? Let's connect!</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/nandhitha-s-52957a35b/" target="_blank" class="contact-btn">LinkedIn Profile</a>
+        <a href="mailto:nandhithasaravanan@gmail.com" class="contact-btn">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Nandhitha S • Full Stack Web Developer Portfolio</p>
+  </footer>
+
+</body>
+</html>
